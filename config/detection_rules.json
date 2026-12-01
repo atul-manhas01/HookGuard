@@ -1,0 +1,106 @@
+{
+  "_readme": [
+    "HookGuard rule settings: this is the file to edit. Everything you leave out uses the built-in defaults",
+    "(see hookguard/detection/default_rules.json for every available setting and its explanation).",
+    "After saving, restart HookGuard (the dashboard's switches write to this same file).",
+    "",
+    "sensitivity: 'low' (fewer warnings), 'balanced', or 'high' (stricter).",
+    "thresholds: a risk score at or above 'suspicious' shows Suspicious, at or above 'phishing' shows Phishing.",
+    "rules: set 'enabled' to false to switch a rule off. Add \"points\": N to make a rule count more or less,",
+    "  or \"floor\": \"Phishing\" / \"Suspicious\" / null to make it a hard rule (forces at least that verdict).",
+    "allowlist / denylist: domains you always trust / always block (a domain covers its subdomains).",
+    "network: lookups are OFF by default so nothing you check leaves this computer. Set enabled to true,",
+    "  then switch on only the features you want: expand_shorteners (reveals where bit.ly-style links go),",
+    "  tls_probe (checks for expired / self-signed certificates), domain_age (asks public RDAP how old a sender domain is)."
+  ],
+  "sensitivity": "balanced",
+  "thresholds": {
+    "suspicious": 0.4,
+    "phishing": 0.65,
+    "max_points": 10
+  },
+  "network": {
+    "enabled": false,
+    "expand_shorteners": false,
+    "tls_probe": false,
+    "domain_age": false
+  },
+  "allowlist": {
+    "domains": []
+  },
+  "denylist": {
+    "domains": [],
+    "sender_domains": []
+  },
+  "rules": {
+    "email.auth_results": {
+      "enabled": true
+    },
+    "email.reply_to_mismatch": {
+      "enabled": true
+    },
+    "email.received_headers": {
+      "enabled": true
+    },
+    "email.domain_age": {
+      "enabled": true
+    },
+    "email.sender_spoof": {
+      "enabled": true
+    },
+    "email.urgency": {
+      "enabled": true
+    },
+    "email.generic_greeting": {
+      "enabled": true
+    },
+    "email.link_mismatch": {
+      "enabled": true
+    },
+    "email.html_form": {
+      "enabled": true
+    },
+    "email.attachments": {
+      "enabled": true
+    },
+    "email.encoded_content": {
+      "enabled": true
+    },
+    "url.homograph": {
+      "enabled": true
+    },
+    "url.subdomain_spoof": {
+      "enabled": true
+    },
+    "url.suspicious_tld": {
+      "enabled": true
+    },
+    "url.length": {
+      "enabled": true
+    },
+    "url.special_chars": {
+      "enabled": true
+    },
+    "url.ip_address": {
+      "enabled": true
+    },
+    "url.https_mismatch": {
+      "enabled": true
+    },
+    "url.keyword_injection": {
+      "enabled": true
+    },
+    "url.shortener": {
+      "enabled": true
+    },
+    "url.brand_lookalike": {
+      "enabled": true
+    },
+    "url.transport": {
+      "enabled": true
+    },
+    "url.structure": {
+      "enabled": true
+    }
+  }
+}

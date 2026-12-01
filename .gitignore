@@ -1,0 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local settings - never commit these
+.env
+.streamlit/secrets.toml
+
+# Runtime output (may contain user data)
+logs/
+*.csv
+*.log
+
+# Old upstream files kept locally only
+legacy/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

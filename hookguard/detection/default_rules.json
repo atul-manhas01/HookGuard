@@ -1,0 +1,282 @@
+{
+  "_readme": [
+    "HookGuard detection rules. Copy this file to config/detection_rules.json and edit the copy;",
+    "you only need to keep the parts you change, everything else falls back to these defaults.",
+    "Points: each rule adds points; total points / thresholds.max_points = risk score 0..1.",
+    "A rule with a floor ('Suspicious' or 'Phishing') can force that verdict by itself (a hard rule).",
+    "Set enabled to false to switch a rule off. Raise sensitivity to 'high' to be stricter."
+  ],
+  "version": 1,
+
+  "sensitivity": "balanced",
+  "sensitivity_multipliers": { "low": 0.75, "balanced": 1.0, "high": 1.25 },
+  "thresholds": { "suspicious": 0.40, "phishing": 0.65, "max_points": 10 },
+
+  "network": {
+    "_comment": "All outbound lookups are OFF by default so nothing you scan leaves this computer. Turn enabled on first, then the individual features you want.",
+    "enabled": false,
+    "expand_shorteners": false,
+    "tls_probe": false,
+    "domain_age": false,
+    "timeout_seconds": 3.0,
+    "max_redirects": 5,
+    "max_response_bytes": 262144,
+    "user_agent": "HookGuard-LinkCheck/1.0"
+  },
+
+  "performance": {
+    "_comment": "Lookups that wait on the network run in parallel threads while the instant local rules run on the main thread.",
+    "parallel": true,
+    "max_workers": 8,
+    "rule_timeout_seconds": 6.0
+  },
+
+  "limits": {
+    "max_input_chars": 2000000,
+    "max_url_chars": 8192,
+    "max_body_chars": 500000,
+    "max_attachments": 50
+  },
+
+  "email": {
+    "scan_links": true,
+    "max_links": 25,
+    "link_weight": 0.8,
+    "network_on_links": false
+  },
+
+  "brand_matching": { "substring_min_len": 6, "typosquat": true, "leet": true },
+
+  "allowlist": { "domains": [] },
+  "denylist": { "domains": [], "sender_domains": [] },
+
+  "lists": {
+    "suspicious_words": ["login", "signin", "verify", "verification", "update", "secure", "security",
+      "account", "password", "confirm", "banking", "wallet", "billing", "invoice", "support",
+      "helpdesk", "unlock", "suspended", "recover", "authenticate", "validate", "webscr", "limited"],
+    "shorteners": ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "cutt.ly",
+      "rb.gy", "shorturl.at", "tiny.cc", "bl.ink", "t.ly", "v.gd", "rebrand.ly", "s.id", "trib.al",
+      "soo.gd", "clck.ru"],
+    "risky_tlds": ["zip", "mov", "xyz", "top", "club", "click", "country", "gq", "tk", "ml", "cf",
+      "ga", "work", "support", "icu", "buzz", "cyou", "cfd", "sbs", "rest", "monster", "loan",
+      "review", "download", "bid", "racing", "party", "trade", "win", "men", "date", "stream",
+      "gdn", "cam"],
+    "shared_hosting_suffixes": ["github.io", "gitlab.io", "pages.dev", "netlify.app", "vercel.app",
+      "web.app", "firebaseapp.com", "herokuapp.com", "blogspot.com", "wordpress.com", "workers.dev",
+      "azurewebsites.net", "weebly.com", "wixsite.com", "glitch.me", "repl.co", "onrender.com",
+      "carrd.co", "notion.site", "webflow.io"],
+    "free_email_providers": ["gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.in", "yahoo.co.uk",
+      "ymail.com", "outlook.com", "hotmail.com", "hotmail.co.uk", "live.com", "msn.com", "aol.com",
+      "icloud.com", "me.com", "mac.com", "proton.me", "protonmail.com", "pm.me", "gmx.com", "gmx.net",
+      "mail.com", "zoho.com", "yandex.com", "yandex.ru", "rediffmail.com", "mail.ru", "tutanota.com",
+      "tuta.io", "qq.com", "163.com", "126.com"],
+    "impersonation_titles": ["ceo", "cfo", "coo", "cto", "chief executive", "chief financial",
+      "president", "vice president", "director", "chairman", "managing director", "hr",
+      "human resources", "payroll", "accounts payable", "accounting", "finance", "billing",
+      "support", "customer service", "helpdesk", "help desk", "it department", "it support",
+      "security team", "security", "administrator", "admin", "service desk", "compliance", "legal"],
+    "dangerous_extensions": ["exe", "scr", "js", "bat", "cmd", "com", "pif", "vbs", "vbe", "jse",
+      "wsf", "wsh", "ps1", "msi", "msp", "jar", "hta", "lnk", "cpl", "reg", "dll", "scf", "chm",
+      "gadget", "application", "vb"],
+    "decoy_extensions": ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "jpg", "jpeg", "png",
+      "gif", "bmp", "txt", "rtf", "csv", "zip", "rar", "mp3", "mp4", "avi", "htm", "html"],
+    "macro_extensions": ["docm", "xlsm", "pptm", "dotm", "xltm", "xlam", "ppam"],
+    "html_attachment_extensions": ["html", "htm", "shtml", "xhtml", "svg", "mht", "mhtml"],
+    "urgency_phrases": ["immediate action", "action required", "account suspended",
+      "account has been suspended", "account will be suspended", "account locked",
+      "account has been locked", "verify now", "verify your account", "wire transfer", "urgent",
+      "within 24 hours", "final notice", "unusual activity", "suspicious activity",
+      "confirm your identity", "password expires", "failure to comply", "limited access"],
+    "greeting_words": ["dear", "hello", "hi", "greetings", "attention"],
+    "generic_greeting_names": ["customer", "user", "client", "member", "account holder",
+      "accountholder", "account owner", "sir", "madam", "sir/madam", "sir or madam", "friend",
+      "applicant", "beneficiary", "email owner", "subscriber", "winner"]
+  },
+
+  "brands": [
+    {"name": "PayPal", "keywords": ["paypal"], "domains": ["paypal.com", "paypal.me", "paypalobjects.com"]},
+    {"name": "Apple", "keywords": ["apple", "icloud"], "domains": ["apple.com", "icloud.com", "mzstatic.com", "cdn-apple.com"]},
+    {"name": "Google", "keywords": ["google", "gmail"], "domains": ["google.com", "google.co.in", "google.co.uk", "google.ca", "google.de", "google.fr", "google.com.au", "google.co.jp", "google.com.br", "googleapis.com", "gstatic.com", "googleusercontent.com", "gmail.com"]},
+    {"name": "YouTube", "keywords": ["youtube"], "domains": ["youtube.com", "youtu.be", "ytimg.com"]},
+    {"name": "Microsoft", "keywords": ["microsoft", "office365", "onedrive"], "domains": ["microsoft.com", "live.com", "office.com", "office365.com", "outlook.com", "microsoftonline.com", "windows.com", "azure.com", "sharepoint.com", "onedrive.com", "msn.com", "bing.com", "hotmail.com", "skype.com", "xbox.com"]},
+    {"name": "Amazon", "keywords": ["amazon"], "domains": ["amazon.com", "amazon.in", "amazon.co.uk", "amazon.de", "amazon.ca", "amazon.com.au", "amazon.co.jp", "amazon.fr", "amazon.it", "amazon.es", "amazon.com.br", "amazon.com.mx", "amazon.nl", "amazon.se", "amazon.sg", "amazonaws.com", "media-amazon.com", "ssl-images-amazon.com", "a.co"]},
+    {"name": "Netflix", "keywords": ["netflix"], "domains": ["netflix.com", "nflxso.net", "nflximg.net"]},
+    {"name": "Facebook", "keywords": ["facebook"], "domains": ["facebook.com", "fb.com", "fbcdn.net", "fb.me", "messenger.com"]},
+    {"name": "Instagram", "keywords": ["instagram"], "domains": ["instagram.com", "cdninstagram.com"]},
+    {"name": "WhatsApp", "keywords": ["whatsapp"], "domains": ["whatsapp.com", "whatsapp.net", "wa.me"]},
+    {"name": "LinkedIn", "keywords": ["linkedin"], "domains": ["linkedin.com", "licdn.com", "lnkd.in"]},
+    {"name": "Dropbox", "keywords": ["dropbox"], "domains": ["dropbox.com", "dropboxusercontent.com", "dropboxstatic.com", "db.tt"]},
+    {"name": "DocuSign", "keywords": ["docusign"], "domains": ["docusign.com", "docusign.net"]},
+    {"name": "Adobe", "keywords": ["adobe"], "domains": ["adobe.com", "adobe.io", "adobelogin.com", "adobesign.com"]},
+    {"name": "Bank of America", "keywords": ["bankofamerica"], "domains": ["bankofamerica.com"]},
+    {"name": "Chase", "keywords": ["chase"], "domains": ["chase.com", "jpmorganchase.com", "jpmorgan.com"]},
+    {"name": "Wells Fargo", "keywords": ["wellsfargo"], "domains": ["wellsfargo.com", "wellsfargoadvisors.com"]},
+    {"name": "Citi", "keywords": ["citibank", "citi"], "domains": ["citi.com", "citibank.com", "citigroup.com"]},
+    {"name": "DHL", "keywords": ["dhl"], "domains": ["dhl.com", "dhl.de"]},
+    {"name": "FedEx", "keywords": ["fedex"], "domains": ["fedex.com"]},
+    {"name": "UPS", "keywords": ["ups"], "domains": ["ups.com"]},
+    {"name": "USPS", "keywords": ["usps"], "domains": ["usps.com", "usps.gov"]},
+    {"name": "Coinbase", "keywords": ["coinbase"], "domains": ["coinbase.com"]},
+    {"name": "Binance", "keywords": ["binance"], "domains": ["binance.com", "binance.us"]},
+    {"name": "HDFC Bank", "keywords": ["hdfcbank", "hdfc"], "domains": ["hdfcbank.com", "hdfc.com"]},
+    {"name": "State Bank of India", "keywords": ["onlinesbi", "sbi"], "domains": ["sbi.co.in", "onlinesbi.sbi", "onlinesbi.com", "sbicard.com"]},
+    {"name": "ICICI Bank", "keywords": ["icicibank", "icici"], "domains": ["icicibank.com"]},
+    {"name": "eBay", "keywords": ["ebay"], "domains": ["ebay.com", "ebay.co.uk", "ebay.in", "ebay.de", "ebayimg.com"]},
+    {"name": "Spotify", "keywords": ["spotify"], "domains": ["spotify.com", "scdn.co"]},
+    {"name": "Zoom", "keywords": ["zoom"], "domains": ["zoom.us", "zoom.com"]},
+    {"name": "IRS", "keywords": ["irs"], "domains": ["irs.gov"]},
+    {"name": "Telegram", "keywords": ["telegram"], "domains": ["telegram.org", "t.me", "telegram.me"]}
+  ],
+
+  "rules": {
+    "url.homograph": {
+      "enabled": true, "points": 7, "floor": "Phishing",
+      "description": "IDN homograph: letters from another alphabet that look Latin (Cyrillic 'a' for Latin 'a'). Floor applies to mixed-alphabet labels and look-alikes of a known brand.",
+      "params": { "lookalike_points": 5, "invisible_points": 5, "invalid_punycode_points": 3, "idn_points": 1 }
+    },
+    "url.subdomain_spoof": {
+      "enabled": true, "points": 6, "floor": "Phishing",
+      "description": "A brand appears in the subdomain but the real (registrable) domain belongs to someone else, e.g. paypal.com.evil.com.",
+      "params": {}
+    },
+    "url.suspicious_tld": {
+      "enabled": true, "points": 1, "floor": null,
+      "description": "Top-level domain often abused for phishing (see lists.risky_tlds). Scores more when a brand keyword is also present.",
+      "params": { "points_with_brand": 3 }
+    },
+    "url.length": {
+      "enabled": true, "points": 1, "floor": null,
+      "description": "Very long URLs hide the real destination.",
+      "params": { "max_length": 75, "long_length": 150, "long_points": 2 }
+    },
+    "url.special_chars": {
+      "enabled": true, "points": 1, "floor": "Phishing",
+      "description": "Many hyphens or underscores in the domain, or an @ that hides the real host. Floor applies only to the '@' trick when the text before @ looks like a domain.",
+      "params": { "hyphen_threshold": 2, "underscore_threshold": 1, "userinfo_points": 3, "userinfo_domain_points": 6 }
+    },
+    "url.ip_address": {
+      "enabled": true, "points": 3, "floor": null,
+      "description": "Raw IP address instead of a domain name, including disguised forms like http://3232235777 or http://0xC0A80001.",
+      "params": { "obfuscated_points": 5 }
+    },
+    "url.https_mismatch": {
+      "enabled": true, "points": 4, "floor": null,
+      "description": "Claims to be secure but is not: 'https' written inside the domain name, or (when network.tls_probe is on) an expired, self-signed or wrong-name certificate.",
+      "params": { "fake_https_token_points": 3 }
+    },
+    "url.keyword_injection": {
+      "enabled": true, "points": 4, "floor": null,
+      "description": "A brand name mixed with words like login, verify, update, secure or account on a domain that does not belong to the brand.",
+      "params": { "words_only_host_points": 2, "words_only_path_points": 1, "brand_path_points": 2 }
+    },
+    "url.brand_lookalike": {
+      "enabled": true, "points": 3, "floor": null,
+      "description": "Brand name (or a typo / digit-swap such as paypa1) on a domain the brand does not own.",
+      "params": {}
+    },
+    "url.shortener": {
+      "enabled": true, "points": 2, "floor": null,
+      "description": "Link shortener hides the destination. With network.enabled and network.expand_shorteners on, a HEAD request reveals the final address, which is then scanned too.",
+      "params": { "expand": true }
+    },
+    "url.transport": {
+      "enabled": true, "points": 2, "floor": null,
+      "description": "Unencrypted http, malformed scheme, unusual port, or a script-style scheme (javascript:, data:).",
+      "params": { "malformed_scheme_points": 1, "odd_port_points": 1, "invalid_port_points": 1, "dangerous_scheme_points": 10 }
+    },
+    "url.structure": {
+      "enabled": true, "points": 1, "floor": null,
+      "description": "Unusually deep subdomain nesting, or characters in the domain that no real domain contains (spaces, %, <, >, control characters). The invalid-character check forces at least the verdict in invalid_host_floor.",
+      "params": { "max_labels": 4, "invalid_host_points": 5, "invalid_host_floor": "Suspicious" }
+    },
+
+    "email.auth_results": {
+      "enabled": true, "points": 3, "floor": null,
+      "description": "SPF, DKIM and DMARC results recorded by the receiving server (Authentication-Results header). Points apply to a DMARC failure; the others are in params.",
+      "params": { "spf_fail_points": 2, "dkim_fail_points": 2, "softfail_points": 1, "misaligned_points": 2, "missing_points": 1 }
+    },
+    "email.reply_to_mismatch": {
+      "enabled": true, "points": 3, "floor": null,
+      "description": "Reply-To goes to a different domain than From.",
+      "params": { "relaxed": true }
+    },
+    "email.received_headers": {
+      "enabled": true, "points": 2, "floor": null,
+      "description": "Missing, malformed or future-dated Received headers (mail that did not travel through real mail servers).",
+      "params": { "max_future_days": 1 }
+    },
+    "email.domain_age": {
+      "enabled": true, "points": 4, "floor": null,
+      "description": "Sender domain registered recently. Needs network.enabled and network.domain_age (queries public RDAP).",
+      "params": { "min_age_days": 30, "very_new_days": 7, "very_new_points": 6 }
+    },
+    "email.sender_spoof": {
+      "enabled": true, "points": 5, "floor": "Suspicious",
+      "description": "Free mailbox (gmail.com etc.) posing as a company or executive, a display name that contains a different email address, or a brand name in the display name.",
+      "params": { "display_address_points": 6, "brand_display_points": 4 }
+    },
+    "email.urgency": {
+      "enabled": true, "points": 1.5, "floor": null,
+      "description": "Pressure phrases such as 'Immediate Action', 'Account Suspended', 'Verify Now', 'Wire Transfer'. Points are per distinct phrase, capped at max_points.",
+      "params": { "max_points": 4 }
+    },
+    "email.generic_greeting": {
+      "enabled": true, "points": 1, "floor": null,
+      "description": "'Dear Customer' / 'Dear User' instead of your name.",
+      "params": {}
+    },
+    "email.link_mismatch": {
+      "enabled": true, "points": 4, "floor": "Phishing",
+      "description": "The visible link text shows one address but the link goes to another. Floor applies when the text shows a known brand's domain.",
+      "params": { "brand_text_points": 7, "dangerous_href_points": 5 }
+    },
+    "email.html_form": {
+      "enabled": true, "points": 3, "floor": null,
+      "description": "A form embedded inside the email, especially one asking for a password.",
+      "params": { "password_field_points": 5 }
+    },
+    "email.attachments": {
+      "enabled": true, "points": 6, "floor": "Phishing",
+      "description": "Executable or script attachments (.exe .scr .js .bat ...). Floor applies to disguised ones: double extensions like .pdf.exe, right-to-left tricks, or an executable hiding under a harmless name.",
+      "params": { "executable_floor": "Suspicious", "disguised_points": 9, "macro_points": 2, "html_points": 2 }
+    },
+    "email.encoded_content": {
+      "enabled": true, "points": 2, "floor": null,
+      "description": "Long base64 blobs, \\x hex escapes or numeric entities in the body, a common way to hide payloads. Decoded content that looks like a script or link scores higher.",
+      "params": { "min_base64_length": 80, "decoded_suspicious_points": 5, "min_hex_escapes": 8 }
+    }
+  },
+
+  "correlations": [
+    {
+      "id": "keyword_hyphen_chain", "codes": ["keyword.words_host", "special.hyphens"],
+      "points": 2, "floor": "Suspicious",
+      "title": "Hyphen-chained domain full of sensitive words",
+      "detail": "A domain that strings words like login, secure and account together with hyphens is a typical throw-away phishing address."
+    },
+    {
+      "id": "impersonal_with_pressure", "codes": ["greeting.generic", "urgency.keywords"],
+      "points": 2, "floor": "Suspicious",
+      "title": "Impersonal greeting plus pressure language",
+      "detail": "The message does not know your name yet demands quick action, the template of mass phishing. Real organisations sometimes write like this too, so check the sender before acting."
+    },
+    {
+      "id": "spoofed_auth_reply_to", "codes": ["auth.fail", "reply_to.mismatch"],
+      "points": 3, "floor": "Phishing",
+      "title": "Failed authentication plus a different Reply-To",
+      "detail": "The mail failed sender authentication and replies are redirected elsewhere, a classic spoofing pattern."
+    },
+    {
+      "id": "impersonation_with_pressure", "codes": ["spoof.free_provider_title", "urgency.keywords"],
+      "points": 3, "floor": "Phishing",
+      "title": "Free-mailbox impersonation with pressure language",
+      "detail": "A free mailbox poses as an executive or company and demands urgent action (typical business-email-compromise)."
+    },
+    {
+      "id": "fake_link_with_form", "codes": ["link_mismatch.text_vs_href", "form.credentials"],
+      "points": 3, "floor": "Phishing",
+      "title": "Deceptive link plus an embedded login form",
+      "detail": "The email disguises where a link goes and also embeds a form that asks for a password."
+    }
+  ]
+}
